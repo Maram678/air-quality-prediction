@@ -226,3 +226,7 @@ For the second notebook (`air-quality-predection2`, 33 cells) the same fixes app
 Refactored from my Kaggle notebooks [air quality prediction](https://www.kaggle.com/code/maramkhalid67/air-quality-prediction) and [air _quality _predection2](https://www.kaggle.com/code/maramkhalid67/air-quality-predection2).
 
 The exploratory part of the first notebook (box plots, skewness correction with a Yeo-Johnson transform, density comparisons) follows the approach commonly used in public Kaggle notebooks on this dataset and is not claimed as original. Datasets: UCI Air Quality (S. De Vito and colleagues, UCI Machine Learning Repository; Kaggle copy by fedesoriano) and the Tabriz pollution dataset `tapds` (Kaggle, uploaded by sabermalek). Check each dataset's licence before use.
+
+## Licence
+
+Released under the [MIT License](LICENSE).
