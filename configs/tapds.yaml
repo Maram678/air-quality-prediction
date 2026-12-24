@@ -1,0 +1,56 @@
+# Second experiment (notebook "air _quality _predection2"): predict PM2.5 at three Tabriz stations
+# from weather readings. Network and tuner settings follow that notebook.
+seed: 42
+
+data:
+  # One file per station; the file name becomes the station label.
+  files:
+    - data/TabrizPollution/Abrasan.csv
+    - data/TabrizPollution/Bashumal.csv
+    - data/TabrizPollution/RastaKucha.csv
+  separator: ";"
+  decimal: "."
+  timestamp_columns: [Time]
+  # The notebook dropped this column without parsing it, so its format is not confirmed.
+  # null lets pandas infer it; set an explicit strptime format after looking at the file.
+  timestamp_format: null
+  missing_marker: null
+  target: "PM2.5"
+  # With PM10 as a feature the original run reached R2 0.99998 after three epochs, which says PM2.5
+  # is close to a function of PM10 in this data. It is left out so the task is weather -> PM2.5.
+  # Set to [] to use it, as the notebook did.
+  exclude_features: ["PM10"]
+
+split:
+  method: chronological
+  test_fraction: 0.2
+  val_fraction: 0.1               # the notebook used validation_split=0.1 here
+  random_state: 6
+
+preprocessing:
+  scaler: standard                # the notebook used StandardScaler on this dataset
+  transform_target: true
+  max_missing_fraction: 0.5
+
+model:
+  # The notebook's "before tuning" reference network: one unit per layer, trained for two epochs.
+  # It is kept as written; the tuned network below is the one the notebook reports as its result.
+  hidden_units: [1, 1]
+  activations: [relu, sigmoid]
+  dropout: 0.0
+  optimizer: sgd
+
+training:
+  epochs: 2
+  batch_size: 32
+  early_stopping_patience: 5
+  output_dir: outputs/tapds_pm25
+
+tuner:
+  units: {min: 32, max: 256, step: 32}
+  dropout: {min: 0.1, max: 0.3, step: 0.1}
+  units_2: {min: 32, max: 128, step: 32}
+  optimizers: [adam, sgd]
+  max_epochs: 3
+  factor: 10
+  early_stopping_patience: 3

@@ -1,0 +1,48 @@
+# UCI Air Quality with the notebook's evaluation setup: shuffled 80/20 split (random_state 6) and
+# every other column as a feature, including PT08.S2(NMHC).
+# Use it to compare against the numbers logged by the original Kaggle run. It is still not identical:
+# -200 markers are treated as missing, the transforms are fitted on the training split only, and the
+# tuner validates on a validation split instead of the test set.
+seed: 42
+
+data:
+  files: [data/AirQuality.csv]
+  separator: ";"
+  decimal: ","
+  timestamp_columns: [Date, Time]
+  timestamp_format: "%d/%m/%Y %H.%M.%S"
+  missing_marker: -200
+  target: "C6H6(GT)"
+  exclude_features: []
+
+split:
+  method: random
+  test_fraction: 0.2
+  val_fraction: 0.2
+  random_state: 6
+
+preprocessing:
+  scaler: power
+  transform_target: true
+  max_missing_fraction: 1.0       # keep every column, as the notebook did
+
+model:
+  hidden_units: [64, 128]
+  activations: [leaky_relu, sigmoid]
+  dropout: 0.2
+  optimizer: adam
+
+training:
+  epochs: 100
+  batch_size: 32
+  early_stopping_patience: 10
+  output_dir: outputs/uci_benzene_original_protocol
+
+tuner:
+  units: {min: 32, max: 256, step: 32}
+  dropout: {min: 0.2, max: 0.5, step: 0.1}
+  units_2: {min: 32, max: 128, step: 32}
+  optimizers: [adam, sgd]
+  max_epochs: 10
+  factor: 3
+  early_stopping_patience: null

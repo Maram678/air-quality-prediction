@@ -1,0 +1,48 @@
+# UCI Air Quality: predict the hourly benzene concentration, C6H6(GT), from the other readings.
+# Network and tuner settings follow the original notebook. The split, the missing-value handling and
+# the feature list are corrected; see "Changes from the original notebook" in the README.
+seed: 42
+
+data:
+  files: [data/AirQuality.csv]
+  separator: ";"
+  decimal: ","
+  timestamp_columns: [Date, Time]
+  timestamp_format: "%d/%m/%Y %H.%M.%S"
+  missing_marker: -200            # the dataset writes -200 where a reading is missing
+  target: "C6H6(GT)"
+  # PT08.S2(NMHC) tracks the target almost one-to-one, so it is left out by default.
+  # Set to [] to use every column, as the notebook did.
+  exclude_features: ["PT08.S2(NMHC)"]
+
+split:
+  method: chronological           # "random" reproduces the notebook's shuffled split
+  test_fraction: 0.2
+  val_fraction: 0.2               # share of the non-test rows, like Keras validation_split
+  random_state: 6                 # only used by the random split (notebook value)
+
+preprocessing:
+  scaler: power                   # Yeo-Johnson + standardisation, fitted on the training split
+  transform_target: true          # metrics are reported after inverting this transform
+  max_missing_fraction: 0.5       # drop features missing more often than this in the training split
+
+model:
+  hidden_units: [64, 128]
+  activations: [leaky_relu, sigmoid]
+  dropout: 0.2                    # after each hidden layer
+  optimizer: adam
+
+training:
+  epochs: 100
+  batch_size: 32
+  early_stopping_patience: 10
+  output_dir: outputs/uci_benzene
+
+tuner:                            # Hyperband search, objective val_loss on the validation split
+  units: {min: 32, max: 256, step: 32}
+  dropout: {min: 0.2, max: 0.5, step: 0.1}
+  units_2: {min: 32, max: 128, step: 32}
+  optimizers: [adam, sgd]
+  max_epochs: 10
+  factor: 3
+  early_stopping_patience: null   # the notebook ran this search without early stopping

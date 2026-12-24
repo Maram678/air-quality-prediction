@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "air-quality-prediction"
+version = "0.1.0"
+description = "Dense neural network regression for air pollutant concentrations (UCI Air Quality, Tabriz PM2.5)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas>=2.2",
+    "scikit-learn>=1.3",
+    "joblib",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+# TensorFlow is only needed to build, train, tune and load the network.
+train = ["tensorflow>=2.16", "keras-tuner>=1.4"]
+notebook = ["matplotlib", "seaborn", "jupyter"]
+dev = ["pytest", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["notebooks"]
