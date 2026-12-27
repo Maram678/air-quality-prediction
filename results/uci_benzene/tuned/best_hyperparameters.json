@@ -1,0 +1,10 @@
+{
+  "units": 160,
+  "dropout": 0.2,
+  "units_2": 128,
+  "optimizer": "sgd",
+  "tuner/epochs": 10,
+  "tuner/initial_epoch": 0,
+  "tuner/bracket": 0,
+  "tuner/round": 0
+}

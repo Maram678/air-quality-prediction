@@ -1,0 +1,24 @@
+$ python -m air_quality.evaluate --run-dir outputs/uci_benzene/baseline --permutation-repeats 10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387249.872229     574 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387253.197106     574 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E0000 00:00:1798387254.651479     574 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+Test split (chronological), 1798 rows, target C6H6(GT)
+Original units, except model_on_transformed_target (scale the network is trained on)
+model                        MAE 2.0349  RMSE 2.9519  R2 0.7948
+model_on_transformed_target  MAE 0.2940  RMSE 0.3526  R2 0.8901
+baseline_train_mean          MAE 6.0656  RMSE 7.0830  R2 -0.1814
+baseline_persistence         MAE 2.2936  RMSE 3.7640  R2 0.6664
+$ python -m air_quality.evaluate --run-dir outputs/uci_benzene/tuned --permutation-repeats 10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387412.809387    4806 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387416.137250    4806 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E0000 00:00:1798387417.651347    4806 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+Test split (chronological), 1798 rows, target C6H6(GT)
+Original units, except model_on_transformed_target (scale the network is trained on)
+model                        MAE 1.8773  RMSE 2.6140  R2 0.8391
+model_on_transformed_target  MAE 0.2870  RMSE 0.3411  R2 0.8972
+baseline_train_mean          MAE 6.0656  RMSE 7.0830  R2 -0.1814
+baseline_persistence         MAE 2.2936  RMSE 3.7640  R2 0.6664

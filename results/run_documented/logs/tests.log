@@ -1,0 +1,19 @@
+$ ruff check .
+All checks passed!
+$ python -m pytest -q -rs
+....................................................s................... [ 96%]
+...                                                                      [100%]
+=============================== warnings summary ===============================
+tests/test_model_tensorflow.py::test_fixed_network_trains_for_one_epoch
+tests/test_model_tensorflow.py::test_fixed_network_trains_for_one_epoch
+tests/test_model_tensorflow.py::test_fixed_network_trains_for_one_epoch
+tests/test_model_tensorflow.py::test_fixed_network_trains_for_one_epoch
+tests/test_model_tensorflow.py::test_fixed_network_trains_for_one_epoch
+tests/test_model_tensorflow.py::test_fixed_network_trains_for_one_epoch
+  /usr/local/lib/python3.13/dist-packages/keras/src/backend/tensorflow/core.py:171: DeprecationWarning: __array__ implementation doesn't accept a copy keyword, so passing copy=False failed. __array__ must implement 'dtype' and 'copy' keyword arguments.
+    return np.array(x)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_pipeline.py:70: TensorFlow is installed
+74 passed, 1 skipped, 6 warnings in 13.55s

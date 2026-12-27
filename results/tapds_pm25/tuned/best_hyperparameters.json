@@ -1,0 +1,10 @@
+{
+  "units": 192,
+  "dropout": 0.1,
+  "units_2": 64,
+  "optimizer": "adam",
+  "tuner/epochs": 3,
+  "tuner/initial_epoch": 0,
+  "tuner/bracket": 0,
+  "tuner/round": 0
+}

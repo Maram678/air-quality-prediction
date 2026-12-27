@@ -1,0 +1,26 @@
+$ python -m air_quality.evaluate --run-dir outputs/tapds_pm25/baseline --permutation-repeats 10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387456.680830    6162 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387460.003941    6162 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E0000 00:00:1798387461.597886    6162 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+Test split (chronological), 8708 rows, target PM2.5
+Original units, except model_on_transformed_target (scale the network is trained on)
+model                        MAE 9.5931  RMSE 11.7868  R2 -0.3879
+model_on_transformed_target  MAE 0.4949  RMSE 0.6081  R2 -0.3879
+baseline_train_mean          MAE 9.7745  RMSE 11.8213  R2 -0.3961
+baseline_persistence         MAE 2.3942  RMSE 4.1417  R2 0.8286
+$ python -m air_quality.evaluate --run-dir outputs/tapds_pm25/tuned --permutation-repeats 10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387521.698346    7002 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798387525.219318    7002 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E0000 00:00:1798387526.740554    7002 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+/usr/local/lib/python3.13/dist-packages/keras/src/saving/saving_lib.py:797: UserWarning: Skipping variable loading for optimizer 'adam', because it has 14 variables whereas the saved optimizer has 2 variables. 
+  saveable.load_own_variables(weights_store.get(inner_path))
+Test split (chronological), 8708 rows, target PM2.5
+Original units, except model_on_transformed_target (scale the network is trained on)
+model                        MAE 12.3625  RMSE 16.2402  R2 -1.6349
+model_on_transformed_target  MAE 0.6378  RMSE 0.8379  R2 -1.6349
+baseline_train_mean          MAE 9.7745  RMSE 11.8213  R2 -0.3961
+baseline_persistence         MAE 2.3942  RMSE 4.1417  R2 0.8286

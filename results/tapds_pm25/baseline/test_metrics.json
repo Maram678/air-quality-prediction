@@ -1,0 +1,49 @@
+{
+  "target": "PM2.5",
+  "split_method": "chronological",
+  "rows": {
+    "train": 31343,
+    "val": 3483,
+    "test": 8708
+  },
+  "features": [
+    "air_temperature",
+    "dewpoint",
+    "wind_direction_corr",
+    "wind_speed",
+    "relative_pressure"
+  ],
+  "test": {
+    "model": {
+      "mae": 9.59309699273254,
+      "mse": 138.92808278936877,
+      "rmse": 11.786775758848082,
+      "r2": -0.38793485369035596
+    },
+    "model_on_transformed_target": {
+      "mae": 0.4949384800658607,
+      "mse": 0.3698067314275383,
+      "rmse": 0.6081173664906622,
+      "r2": -0.38793485410590445
+    },
+    "baseline_train_mean": {
+      "mae": 9.774483793465373,
+      "mse": 139.74259635446822,
+      "rmse": 11.821277272548352,
+      "r2": -0.3960720981056485
+    },
+    "baseline_persistence": {
+      "mae": 2.394219108865411,
+      "mse": 17.153728984841525,
+      "rmse": 4.141706047613897,
+      "r2": 0.8286289002856525
+    }
+  },
+  "permutation_importance_mse_increase": {
+    "air_temperature": 0.004770554845266195,
+    "dewpoint": 0.0033355749287167003,
+    "wind_direction_corr": 0.0012602419019907551,
+    "wind_speed": 0.006957667993912409,
+    "relative_pressure": 0.0012262428070176023
+  }
+}

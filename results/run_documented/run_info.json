@@ -1,0 +1,93 @@
+{
+  "started_utc": "2026-12-27T15:59:24+00:00",
+  "finished_utc": "2026-12-27T16:05:54+00:00",
+  "repository": "https://github.com/Maram678/air-quality-prediction",
+  "branch": "results-update",
+  "commit": "cd0a2c9075af21059f648338f93d38c65750b805",
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "cpu_count": 4,
+  "accelerator": "none (Kaggle CPU notebook)",
+  "commands": [
+    {
+      "command": "git clone -b results-update https://github.com/Maram678/air-quality-prediction /kaggle/working/air-quality-prediction",
+      "exit_code": 0,
+      "seconds": 0.8
+    },
+    {
+      "command": "pip install -q -e \".[train,dev]\"",
+      "exit_code": 0,
+      "seconds": 11.3
+    },
+    {
+      "command": "python -c \"import sys, numpy, pandas, sklearn, tensorflow, keras, keras_tuner; print('python', sys.version); [print(m.__name__, m.__version__) for m in (numpy, pandas, sklearn, tensorflow, keras, keras_tuner)]\"",
+      "exit_code": 0,
+      "seconds": 28.0
+    },
+    {
+      "command": "nproc; free -g; lscpu | grep 'Model name'",
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "command": "ruff check .",
+      "exit_code": 0,
+      "seconds": 0.0
+    },
+    {
+      "command": "python -m pytest -q -rs",
+      "exit_code": 0,
+      "seconds": 20.6
+    },
+    {
+      "command": "python -m air_quality.data --config configs/default.yaml",
+      "exit_code": 0,
+      "seconds": 1.9
+    },
+    {
+      "command": "python -m air_quality.train --config configs/default.yaml",
+      "exit_code": 0,
+      "seconds": 17.9
+    },
+    {
+      "command": "python -m air_quality.evaluate --run-dir outputs/uci_benzene/baseline --permutation-repeats 10",
+      "exit_code": 0,
+      "seconds": 25.1
+    },
+    {
+      "command": "python -m air_quality.train --config configs/default.yaml --tune",
+      "exit_code": 0,
+      "seconds": 137.8
+    },
+    {
+      "command": "python -m air_quality.evaluate --run-dir outputs/uci_benzene/tuned --permutation-repeats 10",
+      "exit_code": 0,
+      "seconds": 26.8
+    },
+    {
+      "command": "python -m air_quality.data --config configs/tapds.yaml",
+      "exit_code": 0,
+      "seconds": 2.3
+    },
+    {
+      "command": "python -m air_quality.train --config configs/tapds.yaml",
+      "exit_code": 0,
+      "seconds": 14.5
+    },
+    {
+      "command": "python -m air_quality.evaluate --run-dir outputs/tapds_pm25/baseline --permutation-repeats 10",
+      "exit_code": 0,
+      "seconds": 34.2
+    },
+    {
+      "command": "python -m air_quality.train --config configs/tapds.yaml --tune",
+      "exit_code": 0,
+      "seconds": 30.8
+    },
+    {
+      "command": "python -m air_quality.evaluate --run-dir outputs/tapds_pm25/tuned --permutation-repeats 10",
+      "exit_code": 0,
+      "seconds": 35.3
+    }
+  ]
+}
