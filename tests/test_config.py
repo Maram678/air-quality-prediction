@@ -11,7 +11,16 @@ from air_quality.config import load_config, save_config, validate_config
 CONFIG_DIR = REPO_ROOT / "configs"
 
 
-@pytest.mark.parametrize("name", ["default.yaml", "original_protocol.yaml", "tapds.yaml"])
+@pytest.mark.parametrize(
+    "name",
+    [
+        "default.yaml",
+        "original_protocol.yaml",
+        "tapds.yaml",
+        "default_longer_search.yaml",
+        "tapds_longer_training.yaml",
+    ],
+)
 def test_shipped_configs_are_valid(name):
     config = load_config(CONFIG_DIR / name)
     assert not any("/kaggle" in file for file in config["data"]["files"])
@@ -113,3 +122,22 @@ def test_saved_config_loads_back_unchanged(tmp_path):
     save_config(config, path)
     assert load_config(path) == config
     assert yaml.safe_load(path.read_text())["data"]["target"] == "C6H6(GT)"
+
+
+@pytest.mark.parametrize(
+    ("base", "variant", "changed"),
+    [
+        ("default.yaml", "default_longer_search.yaml", {"tuner", "training"}),
+        ("tapds.yaml", "tapds_longer_training.yaml", {"tuner", "training"}),
+    ],
+)
+def test_improvement_configs_change_only_training_settings(base, variant, changed):
+    base_config = load_config(CONFIG_DIR / base)
+    variant_config = load_config(CONFIG_DIR / variant)
+    differing = {key for key in base_config if base_config[key] != variant_config[key]}
+    assert differing == changed
+    # Same search space and network; only epochs, patience, budget and output folder differ.
+    for key in ("units", "dropout", "units_2", "optimizers"):
+        assert base_config["tuner"][key] == variant_config["tuner"][key]
+    assert base_config["training"]["batch_size"] == variant_config["training"]["batch_size"]
+    assert base_config["training"]["output_dir"] != variant_config["training"]["output_dir"]

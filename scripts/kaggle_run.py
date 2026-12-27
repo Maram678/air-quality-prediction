@@ -5,7 +5,8 @@ sabermalek/tapds attached. It clones this repository, installs it, runs the full
 (including the TensorFlow smoke tests), links the data into data/, runs each config below and
 copies the small result files (no data, no weights) to /kaggle/working/results.
 
-CONFIGS lists (config file, run the Hyperband search too). Edit it to choose what runs.
+CONFIGS lists (config file, runs), where runs names "baseline" (fixed network) and/or "tuned"
+(Hyperband search). Set AQ_RUNSET=improvements to run the training-side improvement configs.
 """
 
 import json
@@ -23,10 +24,19 @@ import yaml
 
 REPO_URL = "https://github.com/Maram678/air-quality-prediction"
 BRANCH = os.environ.get("AQ_BRANCH", "results-update")
-CONFIGS = [
-    ("configs/default.yaml", True),
-    ("configs/tapds.yaml", True),
-]
+RUNSETS = {
+    # The documented commands of the README.
+    "documented": [
+        ("configs/default.yaml", ["baseline", "tuned"]),
+        ("configs/tapds.yaml", ["baseline", "tuned"]),
+    ],
+    # Training-side changes only: longer training and a larger Hyperband budget.
+    "improvements": [
+        ("configs/default_longer_search.yaml", ["tuned"]),
+        ("configs/tapds_longer_training.yaml", ["baseline", "tuned"]),
+    ],
+}
+CONFIGS = RUNSETS[os.environ.get("AQ_RUNSET", "documented")]
 RUN_TESTS = True
 PERMUTATION_REPEATS = 10
 
@@ -85,12 +95,11 @@ def collect(output_dir):
                 shutil.copy2(file, target / file.name)
 
 
-def run_config(config, tune):
+def run_config(config, runs):
     """Data summary, training (and Hyperband search) and evaluation for one config file."""
     name = Path(config).stem
     run(f"python -m air_quality.data --config {config}", f"data_summary_{name}.log")
     output_dir = yaml.safe_load((REPO / config).read_text())["training"]["output_dir"]
-    runs = ["baseline", "tuned"] if tune else ["baseline"]
     try:
         for run_name in runs:
             flag = " --tune" if run_name == "tuned" else ""
@@ -160,9 +169,9 @@ def main():
     (data / "TabrizPollution").symlink_to(find_input("TabrizPollution"))
 
     write_data_checks()
-    for config, tune in CONFIGS:
+    for config, runs in CONFIGS:
         try:
-            run_config(config, tune)
+            run_config(config, runs)
         except RuntimeError as error:  # keep going so the other configs still produce results
             print("FAILED:", error, flush=True)
 
@@ -171,6 +180,7 @@ def main():
         "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "repository": REPO_URL,
         "branch": BRANCH,
+        "runset": os.environ.get("AQ_RUNSET", "documented"),
         "commit": commit,
         "platform": platform.platform(),
         "python": sys.version,
