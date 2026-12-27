@@ -16,8 +16,8 @@ data:
   # The files write -9999 where a reading is missing; the notebook kept these as values.
   missing_marker: -9999
   target: "PM2.5"
-  # With PM10 as a feature the original run reached R2 0.99998 after three epochs, which says PM2.5
-  # is close to a function of PM10 in this data. It is left out so the task is weather -> PM2.5.
+  # The original run reached R2 0.99998 with PM10 as a feature, mostly because PM10 and PM2.5 carry
+  # the -9999 marker in the same rows. It is left out so the task is weather -> PM2.5.
   # Set to [] to use it, as the notebook did.
   exclude_features: ["PM10"]
 
