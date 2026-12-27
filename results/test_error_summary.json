@@ -1,0 +1,37 @@
+{
+  "uci_benzene/baseline": {
+    "test_rows": 1798,
+    "mean_signed_error": 1.9199,
+    "share_overestimated": 0.8877
+  },
+  "uci_benzene/tuned": {
+    "test_rows": 1798,
+    "mean_signed_error": 1.6487,
+    "share_overestimated": 0.8393
+  },
+  "uci_benzene_longer_search/tuned": {
+    "test_rows": 1798,
+    "mean_signed_error": 1.6011,
+    "share_overestimated": 0.9066
+  },
+  "tapds_pm25/baseline": {
+    "test_rows": 8708,
+    "mean_signed_error": 6.2283,
+    "share_overestimated": 0.8017
+  },
+  "tapds_pm25/tuned": {
+    "test_rows": 8708,
+    "mean_signed_error": 9.5396,
+    "share_overestimated": 0.8057
+  },
+  "tapds_pm25_longer_training/baseline": {
+    "test_rows": 8708,
+    "mean_signed_error": 6.6461,
+    "share_overestimated": 0.7738
+  },
+  "tapds_pm25_longer_training/tuned": {
+    "test_rows": 8708,
+    "mean_signed_error": 6.4702,
+    "share_overestimated": 0.7059
+  }
+}

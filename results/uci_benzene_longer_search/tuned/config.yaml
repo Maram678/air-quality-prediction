@@ -1,0 +1,56 @@
+seed: 42
+data:
+  files:
+  - data/AirQuality.csv
+  separator: ;
+  decimal: ','
+  timestamp_columns:
+  - Date
+  - Time
+  timestamp_format: '%d/%m/%Y %H.%M.%S'
+  missing_marker: -200
+  target: C6H6(GT)
+  exclude_features:
+  - PT08.S2(NMHC)
+split:
+  method: chronological
+  test_fraction: 0.2
+  val_fraction: 0.2
+  random_state: 6
+preprocessing:
+  scaler: power
+  transform_target: true
+  max_missing_fraction: 0.5
+model:
+  hidden_units:
+  - 64
+  - 128
+  activations:
+  - leaky_relu
+  - sigmoid
+  dropout: 0.2
+  optimizer: adam
+training:
+  epochs: 100
+  batch_size: 32
+  early_stopping_patience: 10
+  output_dir: outputs/uci_benzene_longer_search
+tuner:
+  units:
+    min: 32
+    max: 256
+    step: 32
+  dropout:
+    min: 0.2
+    max: 0.5
+    step: 0.1
+  units_2:
+    min: 32
+    max: 128
+    step: 32
+  optimizers:
+  - adam
+  - sgd
+  max_epochs: 30
+  factor: 3
+  early_stopping_patience: 5

@@ -1,0 +1,63 @@
+{
+  "uci_rows_with_data": 9357,
+  "uci_target_marker_rows": 366,
+  "tabriz": {
+    "Abrasan": {
+      "rows": 16594,
+      "first_time": "02/19/2017 10:30",
+      "last_time": "01/13/2019 11:00",
+      "share_minus_9999": {
+        "Time": 0.0,
+        "air_temperature": 0.0187,
+        "dewpoint": 0.0187,
+        "wind_direction_corr": 0.0187,
+        "wind_speed": 0.0187,
+        "relative_pressure": 0.0187,
+        "PM10": 0.2884,
+        "PM2.5": 0.2884
+      },
+      "rows_pm10_and_pm25_both_minus_9999": 4785,
+      "rows_exactly_one_of_pm10_pm25_minus_9999": 0,
+      "pearson_pm10_pm25_after_masking": 0.7475,
+      "pearson_pm10_pm25_raw_with_markers": 1.0
+    },
+    "Bashumal": {
+      "rows": 15900,
+      "first_time": "02/20/2017 16:00",
+      "last_time": "01/13/2019 11:00",
+      "share_minus_9999": {
+        "Time": 0.0,
+        "air_temperature": 0.0002,
+        "dewpoint": 0.0001,
+        "wind_direction_corr": 0.0005,
+        "wind_speed": 0.0001,
+        "relative_pressure": 0.0001,
+        "PM10": 0.0028,
+        "PM2.5": 0.0028
+      },
+      "rows_pm10_and_pm25_both_minus_9999": 44,
+      "rows_exactly_one_of_pm10_pm25_minus_9999": 0,
+      "pearson_pm10_pm25_after_masking": 0.7078,
+      "pearson_pm10_pm25_raw_with_markers": 0.9957
+    },
+    "RastaKucha": {
+      "rows": 16468,
+      "first_time": "02/21/2017 16:00",
+      "last_time": "01/13/2019 10:00",
+      "share_minus_9999": {
+        "Time": 0.0,
+        "air_temperature": 0.0001,
+        "dewpoint": 0.0001,
+        "wind_direction_corr": 0.0001,
+        "wind_speed": 0.0001,
+        "relative_pressure": 0.0001,
+        "PM10": 0.0364,
+        "PM2.5": 0.0364
+      },
+      "rows_pm10_and_pm25_both_minus_9999": 599,
+      "rows_exactly_one_of_pm10_pm25_minus_9999": 0,
+      "pearson_pm10_pm25_after_masking": 0.7487,
+      "pearson_pm10_pm25_raw_with_markers": 0.9998
+    }
+  }
+}

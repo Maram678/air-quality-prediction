@@ -1,0 +1,12 @@
+$ python -m air_quality.evaluate --run-dir outputs/uci_benzene_longer_search/tuned --permutation-repeats 10
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798389875.625100    9368 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798389878.615273    9368 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+E0000 00:00:1798389879.884223    9368 cuda_platform.cc:52] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: UNKNOWN ERROR (303)
+Test split (chronological), 1798 rows, target C6H6(GT)
+Original units, except model_on_transformed_target (scale the network is trained on)
+model                        MAE 1.7453  RMSE 2.3224  R2 0.8730
+model_on_transformed_target  MAE 0.2909  RMSE 0.3363  R2 0.9000
+baseline_train_mean          MAE 6.0656  RMSE 7.0830  R2 -0.1814
+baseline_persistence         MAE 2.2936  RMSE 3.7640  R2 0.6664

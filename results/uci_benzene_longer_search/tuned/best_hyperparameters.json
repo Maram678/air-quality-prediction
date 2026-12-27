@@ -1,0 +1,11 @@
+{
+  "units": 128,
+  "dropout": 0.30000000000000004,
+  "units_2": 128,
+  "optimizer": "sgd",
+  "tuner/epochs": 10,
+  "tuner/initial_epoch": 4,
+  "tuner/bracket": 2,
+  "tuner/round": 1,
+  "tuner/trial_id": "0059"
+}
