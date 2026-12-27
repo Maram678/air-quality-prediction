@@ -3,8 +3,16 @@
 import numpy as np
 import pandas as pd
 import pytest
-from conftest import MISSING_CO_ROWS, MISSING_TARGET_ROWS, TARGET, UCI_COLUMNS, write_uci_csv
+from conftest import (
+    MISSING_CO_ROWS,
+    MISSING_TARGET_ROWS,
+    REPO_ROOT,
+    TARGET,
+    UCI_COLUMNS,
+    write_uci_csv,
+)
 
+from air_quality.config import load_config
 from air_quality.data import (
     STATION,
     TIMESTAMP,
@@ -111,6 +119,31 @@ def test_missing_file_and_bad_timestamp_format_give_clear_errors(tmp_path, confi
         read_raw_csv(uci_csv, {**config["data"], "timestamp_format": "%Y-%m-%d %H:%M"})
     with pytest.raises(KeyError, match="Timestamp columns"):
         read_raw_csv(uci_csv, {**config["data"], "timestamp_columns": ["When"]})
+
+
+def test_tabriz_files_parse_month_first_with_minus_9999_as_missing(tmp_path):
+    # Layout of the tapds station files: month-first times, decimal points, -9999 for missing.
+    path = tmp_path / "Abrasan.csv"
+    path.write_text(
+        "Time;air_temperature;dewpoint;wind_direction_corr;wind_speed;relative_pressure;"
+        "PM10;PM2.5\n"
+        "02/19/2017 10:30;-9999;-9999;-9999;-9999;-9999;77.96;46.47\n"
+        "02/19/2017 11:00;1.5;-3.2;120.4;0.8;851.2;-9999;-9999\n"
+        "02/19/2017 12:00;2.1;-3.0;118.0;1.1;851.0;20.5;12.25\n",
+        encoding="utf-8",
+    )
+    tapds = load_config(REPO_ROOT / "configs" / "tapds.yaml")
+    frame, report = load_dataset({**tapds["data"], "files": [str(path)]})
+
+    assert report["rows_without_target_dropped"] == 1
+    assert frame[TIMESTAMP].tolist() == [
+        pd.Timestamp("2017-02-19 10:30"),
+        pd.Timestamp("2017-02-19 12:00"),
+    ]
+    assert frame[STATION].unique().tolist() == ["Abrasan"]
+    assert not (frame.drop(columns=[TIMESTAMP, STATION]) == -9999).any().any()
+    assert frame["air_temperature"].isna().tolist() == [True, False]
+    assert frame["PM2.5"].tolist() == [46.47, 12.25]
 
 
 def test_candidate_features_exclude_target_and_bookkeeping_columns(config):

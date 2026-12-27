@@ -191,15 +191,25 @@ def test_evaluate_reports_model_and_baselines_on_the_saved_test_split(monkeypatc
     assert set(results["permutation_importance_mse_increase"]) == set(results["features"])
     assert json.loads((run_dir / "test_metrics.json").read_text()) == results
 
+    table = pd.read_csv(run_dir / "test_predictions.csv", parse_dates=["timestamp"])
+    assert list(table.columns) == ["timestamp", "station", "measured", "predicted", "previous_value"]
+    np.testing.assert_allclose(table["measured"], y_test)
+    np.testing.assert_allclose(table["previous_value"], previous)
+    assert (table["timestamp"] == frame["timestamp"].iloc[split.test].to_numpy()).all()
+    predicted_mae = np.abs(table["measured"] - table["predicted"]).mean()
+    assert predicted_mae == pytest.approx(results["test"]["model"]["mae"])
+
 
 def test_random_split_run_has_no_persistence_baseline(monkeypatch, config):
     fakes.install(monkeypatch)
     config["split"]["method"] = "random"
-    results = evaluate.evaluate(train.train(config))
+    run_dir = train.train(config)
+    results = evaluate.evaluate(run_dir)
 
     assert results["split_method"] == "random"
     assert "baseline_persistence" not in results["test"]
     assert "baseline_train_mean" in results["test"]
+    assert "previous_value" not in pd.read_csv(run_dir / "test_predictions.csv").columns
 
 
 def test_evaluate_refuses_data_that_differs_from_the_training_run(monkeypatch, config, uci_csv):

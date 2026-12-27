@@ -48,7 +48,8 @@ def test_tapds_config_describes_three_station_files():
     assert len(config["data"]["files"]) == 3
     assert config["data"]["target"] == "PM2.5"
     assert config["preprocessing"]["scaler"] == "standard"
-    assert config["data"]["missing_marker"] is None
+    assert config["data"]["missing_marker"] == -9999
+    assert config["data"]["timestamp_format"] == "%m/%d/%Y %H:%M"
 
 
 def test_missing_file_and_non_mapping_are_rejected(tmp_path):

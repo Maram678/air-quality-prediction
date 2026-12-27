@@ -11,10 +11,10 @@ data:
   separator: ";"
   decimal: "."
   timestamp_columns: [Time]
-  # The notebook dropped this column without parsing it, so its format is not confirmed.
-  # null lets pandas infer it; set an explicit strptime format after looking at the file.
-  timestamp_format: null
-  missing_marker: null
+  # The files write month first, for example "02/19/2017 10:30" (checked on the Kaggle copy).
+  timestamp_format: "%m/%d/%Y %H:%M"
+  # The files write -9999 where a reading is missing; the notebook kept these as values.
+  missing_marker: -9999
   target: "PM2.5"
   # With PM10 as a feature the original run reached R2 0.99998 after three epochs, which says PM2.5
   # is close to a function of PM10 in this data. It is left out so the task is weather -> PM2.5.

@@ -6,8 +6,10 @@ python -m air_quality.evaluate --run-dir outputs/uci_benzene/baseline
 import argparse
 from pathlib import Path
 
+import pandas as pd
+
 from air_quality.config import load_config
-from air_quality.data import load_dataset, load_split
+from air_quality.data import STATION, TIMESTAMP, load_dataset, load_split
 from air_quality.metrics import (
     mean_baseline,
     permutation_importance,
@@ -19,9 +21,12 @@ from air_quality.preprocessing import Preprocessor, build_arrays
 from air_quality.train import CONFIG_FILE, MODEL_FILE, PREPROCESSOR_FILE, SPLIT_FILE
 from air_quality.utils import write_json
 
+PREDICTIONS_FILE = "test_predictions.csv"
 
 def evaluate(run_dir, model=None, permutation_repeats=0):
     """Compute test metrics for a run folder and write them to ``test_metrics.json``.
+
+    The row-level predictions in original units go to ``test_predictions.csv``.
 
     ``model`` is loaded from the run folder unless one is passed in.
     """
@@ -51,11 +56,23 @@ def evaluate(run_dir, model=None, permutation_repeats=0):
         )
     y_train = arrays.raw_targets["train"]
     test["baseline_train_mean"] = regression_metrics(y_test, mean_baseline(y_train, len(y_test)))
+    test_rows = frame.iloc[split.test]
+    predictions_table = pd.DataFrame(
+        {
+            TIMESTAMP: test_rows[TIMESTAMP].to_numpy(),
+            STATION: test_rows[STATION].to_numpy(),
+            "measured": y_test,
+            "predicted": predictions,
+        }
+    )
     if method == "chronological":
         # "Previous value" only means something for a hold-out block that is in time order, so
         # this baseline is not reported for the shuffled split.
         previous = persistence_baseline(frame, target, fallback=float(y_train.mean()))
         test["baseline_persistence"] = regression_metrics(y_test, previous[split.test])
+        predictions_table["previous_value"] = previous[split.test]
+    # Row-level test predictions in original units, for plots and error analysis.
+    predictions_table.to_csv(run_dir / PREDICTIONS_FILE, index=False)
 
     results = {
         "target": target,

@@ -13,3 +13,9 @@ outputs/
 *.keras
 *.h5
 *.joblib
+
+# Small result files (test predictions) are committed for traceability.
+!results/**/*.csv
+
+# Kaggle kernel folders
+.kaggle_kernels/
